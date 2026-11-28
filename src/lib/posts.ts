@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { categoryOrder, site } from './site';
+import { isVisible } from './drafts';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -14,7 +15,7 @@ export function sortPosts(posts: Post[]) {
 }
 
 export async function getAllPosts() {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const posts = await getCollection('posts', isVisible);
   return sortPosts(posts);
 }
 

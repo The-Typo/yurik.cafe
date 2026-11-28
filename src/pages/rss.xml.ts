@@ -3,9 +3,10 @@ import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
 import { site } from '../lib/site';
 import { sortPosts, postHref } from '../lib/posts';
+import { isVisible } from '../lib/drafts';
 
 export async function GET(context: APIContext) {
-  const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+  const posts = sortPosts(await getCollection('posts', isVisible));
 
   return rss({
     title: site.title,

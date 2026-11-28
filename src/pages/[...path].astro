@@ -8,6 +8,7 @@ import { site, friends as friendsConfig, navDescription } from '../lib/site';
 import { formatDate } from '../lib/format';
 import { getFriendsWithPosts } from '../lib/friends';
 import { withRef } from '../lib/links';
+import { isVisible } from '../lib/drafts';
 import Timeline from '../components/Timeline.astro';
 
 export const getStaticPaths = (async () => {
@@ -23,7 +24,7 @@ export const getStaticPaths = (async () => {
       .replace(/^\/+|\/+$/g, '');
   };
 
-  const pages = await getCollection('pages', ({ data }) => !data.draft);
+  const pages = await getCollection('pages', isVisible);
   return pages.map((entry) => ({
     params: { path: routePath(entry) },
     props: { entry },

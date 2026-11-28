@@ -8,6 +8,7 @@
  */
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
+import { isVisible } from '../../lib/drafts';
 import {
   getTimeline,
   groupByMonth,
@@ -18,7 +19,7 @@ import {
 
 /** 找出启用时间轴的页面，用它的配置决定怎么分块 */
 async function optionsFromContent() {
-  const pages = await getCollection('pages', ({ data }) => !data.draft);
+  const pages = await getCollection('pages', isVisible);
   const entry = pages.find((page) => page.data.timeline?.show);
   if (!entry) return null;
 

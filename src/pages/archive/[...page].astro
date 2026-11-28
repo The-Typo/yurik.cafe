@@ -7,12 +7,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CoverArt from '../../components/CoverArt.astro';
 import { site, pagination, navDescription } from '../../lib/site';
 import { sortPosts, groupByMonth, postHref } from '../../lib/posts';
+import { isVisible } from '../../lib/drafts';
 import { postCover } from '../../lib/covers';
 
 export const getStaticPaths = (async () => {
   // getStaticPaths 被提升，配置在运行时可用
   const perPage = pagination.archivePerPage;
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const posts = await getCollection('posts', isVisible);
   const total = Math.max(1, Math.ceil(posts.length / perPage));
 
   // 第 1 页不带页码
@@ -24,7 +25,7 @@ export const getStaticPaths = (async () => {
 
 const { pageNumber, totalPages } = Astro.props;
 
-const all = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const all = sortPosts(await getCollection('posts', isVisible));
 const perPage = pagination.archivePerPage;
 const total = Math.max(1, Math.ceil(all.length / perPage));
 

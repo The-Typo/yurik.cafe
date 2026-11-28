@@ -5,9 +5,10 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Tile from '../../components/Tile.astro';
 import { sortPosts } from '../../lib/posts';
+import { isVisible } from '../../lib/drafts';
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  const posts = await getCollection('posts', isVisible);
   const names = new Set<string>();
   for (const post of posts) {
     for (const name of post.data.tags) names.add(name);
@@ -17,7 +18,7 @@ export const getStaticPaths = (async () => {
 
 const { name } = Astro.props;
 const posts = sortPosts(
-  await getCollection('posts', ({ data }) => !data.draft && data.tags.includes(name))
+  await getCollection('posts', (entry) => isVisible(entry) && entry.data.tags.includes(name))
 );
 ---
 

@@ -71,6 +71,10 @@ Images referenced with a relative path (`![](diagram.webp)`) are resolved
 against the post folder, hashed, converted to WebP, and given explicit
 dimensions so the layout does not shift while they load.
 
+`draft: true` keeps a post out of `astro build` — the home page, archive,
+taxonomies, RSS and the post route all skip it. While `astro dev` is running
+drafts are shown anyway, so you can write and preview before flipping the flag.
+
 ### Interface language
 
 The interface ships in English and Chinese. A site is one language at a time;

@@ -59,13 +59,21 @@ Frontmatter:
 ```yaml
 ---
 title: My post
-date: 2026-03-18 09:00:00 +0000
+date: 2026-03-18 09:00:00 +0800
 categories: Engineering        # one category, drives the eyebrow on cards
 tags: [astro, css]
-description: One line, used for SEO and the RSS item.
+summary: One line, used for SEO and the RSS item.
+cover: cover.webp              # file in the post folder, optional
+coverAlt: A desk by a window
+author: Someone Else           # optional, defaults to site.author
+sticky: 1                      # optional, higher floats to the top
 draft: false
 ---
 ```
+
+`description` and `excerpt` are accepted as aliases of `summary`; `category`,
+`tag`, `banner`, `image` and `thumbnail` are aliases of their plural/cover
+counterparts. Writing the canonical names above is enough.
 
 Images referenced with a relative path (`![](diagram.webp)`) are resolved
 against the post folder, hashed, converted to WebP, and given explicit
@@ -146,6 +154,13 @@ after uncommenting is ignored.
 | `bun run dev` | Dev server with HMR |
 | `bun run build` | Static build into `dist/` |
 | `bun run preview` | Serve the built output |
+| `bun run new` | Scaffold a post interactively |
+
+`bun run new` asks for a title, a folder name, a category, tags and the rest,
+then writes `src/content/posts/<year>/<slug>/index.md` with frontmatter the
+schema accepts. `date` is the machine's clock and timezone, so you never type
+it; pass `--date 2026-03-18 09:00` to backdate a post, and `--yes` to take
+every default. `bun run new -- --help` lists the flags.
 
 ## Deploying
 

@@ -13,6 +13,7 @@
     "version:set": "node tools/update-version.mjs",
     "snapshot:version": "node tools/weekly-snapshot.mjs",
     "changelog": "node tools/generate-changelog.mjs",
+    "new": "node tools/new-post.mjs",
     "words": "bun tools/word-count.mjs"
   },
   "dependencies": {

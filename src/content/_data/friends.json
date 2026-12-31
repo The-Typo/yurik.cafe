@@ -62,5 +62,13 @@
     "avatar": "https://www.geedea.pro/favicon.svg",
     "feed": "https://www.geedea.pro/index.xml",
     "mode": "none"
+  },
+  {
+    "title": "BG7QVU 之居",
+    "description": "无问终点，勇毅前行 | 筚路蓝缕，以起山林。记录那些科技与生活。",
+    "link": "https://bg7qvu.cn/",
+    "avatar": "https://tc-chn-sh.cos.bg7qvu.cn/blog/avatar.png",
+    "feed": "https://bg7qvu.cn/rss.xml",
+    "mode": "build"
   }
 ]
